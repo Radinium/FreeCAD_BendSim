@@ -113,11 +113,12 @@ class ExtractBendDataCommand:
 
 
 def register_commands():
-    """Register all commands used by the workbench toolbar and menu."""
-    Gui.addCommand("PressBrakeSim_Placeholder", PlaceholderCommand())
-    Gui.addCommand("PressBrakeSim_InsertPunch", InsertPunchCommand())
-    Gui.addCommand("PressBrakeSim_InsertDie", InsertDieCommand())
-    Gui.addCommand(
-        "PressBrakeSim_ExtractBendData",
-        ExtractBendDataCommand(),
-    )
+    """Register the stable command identifiers exposed by the workbench."""
+    commands = {
+        "PressBrakeSim_Placeholder": PlaceholderCommand(),
+        "PressBrakeSim_InsertPunch": InsertPunchCommand(),
+        "PressBrakeSim_InsertDie": InsertDieCommand(),
+        "PressBrakeSim_ExtractBendData": ExtractBendDataCommand(),
+    }
+    for command_id, command in commands.items():
+        Gui.addCommand(command_id, command)
