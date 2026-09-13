@@ -64,6 +64,14 @@ from 2D profiles; GUI-only view providers assign their colors and icons. The
 Insert Punch and Insert Die commands each create one undoable document
 operation.
 
+## Bend-data extraction
+
+Phase 3 analyses folded B-rep geometry for paired, concentric cylindrical
+faces. It reports each inferred bend's inside radius, material thickness,
+angular span, bend-axis endpoints, source-face indices, and confidence. Since
+this is geometry inference rather than SheetMetal feature history, consumers
+should retain the confidence value and allow users to review the result.
+
 ## Contributing
 
 Everyone is welcome here, regardless of experience level. You do not need to be a FreeCAD expert, a Python specialist, or a press brake programmer to make a useful contribution. Questions, small fixes, documentation improvements, example models, usability feedback, and careful testing all help move the project forward.
