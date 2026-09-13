@@ -56,6 +56,14 @@ Phase 1 establishes the FreeCAD workbench boundary and its user entry point:
 
 This separation keeps document-side work usable independently of the GUI and provides a stable command-registration location for later simulation phases.
 
+## Parametric tooling
+
+Phase 2 provides `Part::FeaturePython` Punch and Die objects. Their
+application-side proxies persist editable dimensions and generate prism solids
+from 2D profiles; GUI-only view providers assign their colors and icons. The
+Insert Punch and Insert Die commands each create one undoable document
+operation.
+
 ## Contributing
 
 Everyone is welcome here, regardless of experience level. You do not need to be a FreeCAD expert, a Python specialist, or a press brake programmer to make a useful contribution. Questions, small fixes, documentation improvements, example models, usability feedback, and careful testing all help move the project forward.
