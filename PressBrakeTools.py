@@ -46,9 +46,16 @@ class Punch:
             "Punch",
             "Overall punch height",
         )
+        obj.addProperty(
+            "App::PropertyLength",
+            "Length",
+            "Punch",
+            "Length of the punch along the bend line",
+        )
         obj.TipRadius = 2.0
         obj.Angle = 60.0
         obj.Height = 50.0
+        obj.Length = 200.0
 
     def execute(self, obj):
         half_angle = math.radians(_angle_in_degrees(obj.Angle) / 2.0)
@@ -61,7 +68,7 @@ class Punch:
             App.Vector(float(obj.TipRadius), 0, 0),
             App.Vector(-float(obj.TipRadius), 0, 0),
         ]
-        obj.Shape = _profile_prism(points, float(obj.Height))
+        obj.Shape = _profile_prism(points, float(obj.Length))
 
     def onDocumentRestored(self, obj):
         self.Object = obj
@@ -91,9 +98,16 @@ class Die:
             "Die",
             "Overall die height",
         )
+        obj.addProperty(
+            "App::PropertyLength",
+            "Length",
+            "Die",
+            "Length of the die along the bend line",
+        )
         obj.VOpeningWidth = 20.0
         obj.VAngle = 90.0
         obj.Height = 25.0
+        obj.Length = 200.0
 
     def execute(self, obj):
         opening_half_width = float(obj.VOpeningWidth) / 2.0
@@ -109,7 +123,7 @@ class Die:
             App.Vector(-opening_half_width, 0, float(obj.Height)),
             App.Vector(-outer_half_width, 0, float(obj.Height)),
         ]
-        obj.Shape = _profile_prism(points, float(obj.Height))
+        obj.Shape = _profile_prism(points, float(obj.Length))
 
     def onDocumentRestored(self, obj):
         self.Object = obj

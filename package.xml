@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>Press Brake Sim</name>
+  <description>Kinematic simulation, bend sequence calculation, and collision detection for sheet metal press brake bending.</description>
+  <version>0.1.0</version>
+  <date>2026-09-13</date>
+  <maintainer email="you@example.com">Radinium</maintainer>
+  <license file="LICENSE">LGPL-3.0</license>
+  <url type="repository" branch="main">https://github.com/Radinium/FreeCAD_BendSim</url>
+  <url type="bugtracker">https://github.com/Radinium/FreeCAD_BendSim/issues</url>
+  <freecadversion>1.0</freecadversion>
+  <python>
+    <requires version="3.9"/>
+  </python>
+  <content>
+    <workbench>
+      <name>PressBrakeSimWorkbench</name>
+      <subdirectory>.</subdirectory>
+      <description>Press Brake Sim Workbench</description>
+    </workbench>
+  </content>
+</package>
