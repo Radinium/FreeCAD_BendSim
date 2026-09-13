@@ -1,6 +1,9 @@
 """Application-side initialization for the Press Brake Sim workbench.
 
-FreeCAD imports this module when the workbench package is loaded.  Keep GUI
-imports and GUI setup in ``InitGui.py`` so the App and Gui layers remain
-separate.
+FreeCAD imports this module when the workbench package is discovered.  It is
+deliberately free of ``FreeCADGui`` imports: GUI registration belongs in
+``InitGui.py`` so command-line and document-side loading remain possible.
 """
+
+# This module is intentionally small.  Keeping it importable without the GUI
+# module is the application/GUI boundary for the workbench bootstrap.

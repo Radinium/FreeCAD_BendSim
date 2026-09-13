@@ -38,10 +38,19 @@ class InsertPunchCommand:
 
     def Activated(self):
         import PressBrakeTools
+        import PressBrakeSimViewProviders
 
         doc = App.ActiveDocument or App.newDocument("PressBrakeSim")
-        PressBrakeTools.create_punch(doc)
-        doc.recompute()
+        doc.openTransaction("Insert press brake punch")
+        try:
+            punch = PressBrakeTools.create_punch(doc)
+            PressBrakeSimViewProviders.attach_punch_view(punch)
+            doc.recompute()
+        except Exception:
+            doc.abortTransaction()
+            raise
+        else:
+            doc.commitTransaction()
         Gui.SendMsgToActiveView("ViewFit")
 
     def IsActive(self):
@@ -60,10 +69,19 @@ class InsertDieCommand:
 
     def Activated(self):
         import PressBrakeTools
+        import PressBrakeSimViewProviders
 
         doc = App.ActiveDocument or App.newDocument("PressBrakeSim")
-        PressBrakeTools.create_die(doc)
-        doc.recompute()
+        doc.openTransaction("Insert press brake die")
+        try:
+            die = PressBrakeTools.create_die(doc)
+            PressBrakeSimViewProviders.attach_die_view(die)
+            doc.recompute()
+        except Exception:
+            doc.abortTransaction()
+            raise
+        else:
+            doc.commitTransaction()
         Gui.SendMsgToActiveView("ViewFit")
 
     def IsActive(self):
@@ -113,11 +131,12 @@ class ExtractBendDataCommand:
 
 
 def register_commands():
-    """Register all commands used by the workbench toolbar and menu."""
-    Gui.addCommand("PressBrakeSim_Placeholder", PlaceholderCommand())
-    Gui.addCommand("PressBrakeSim_InsertPunch", InsertPunchCommand())
-    Gui.addCommand("PressBrakeSim_InsertDie", InsertDieCommand())
-    Gui.addCommand(
-        "PressBrakeSim_ExtractBendData",
-        ExtractBendDataCommand(),
-    )
+    """Register the stable command identifiers exposed by the workbench."""
+    commands = {
+        "PressBrakeSim_Placeholder": PlaceholderCommand(),
+        "PressBrakeSim_InsertPunch": InsertPunchCommand(),
+        "PressBrakeSim_InsertDie": InsertDieCommand(),
+        "PressBrakeSim_ExtractBendData": ExtractBendDataCommand(),
+    }
+    for command_id, command in commands.items():
+        Gui.addCommand(command_id, command)

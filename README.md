@@ -46,6 +46,32 @@ This roadmap is a direction, not a promise that every feature is complete today.
 - **PySide / Qt** for task panels, configuration dialogs, tooling libraries, and simulation controls.
 - **FreeCAD SheetMetal Workbench** for interoperability with existing sheet metal models and unfolding workflows.
 
+## Workbench architecture
+
+Phase 1 establishes the FreeCAD workbench boundary and its user entry point:
+
+- `Init.py` is application-side bootstrap code and intentionally does not import `FreeCADGui`.
+- `InitGui.py` registers `PressBrakeSimWorkbench`, the **Press Brake Sim** toolbar, and its matching menu.
+- `PressBrakeSimCommands.py` owns command registration. Commands load document and geometry modules only after activation.
+
+This separation keeps document-side work usable independently of the GUI and provides a stable command-registration location for later simulation phases.
+
+## Parametric tooling
+
+Phase 2 provides `Part::FeaturePython` Punch and Die objects. Their
+application-side proxies persist editable dimensions and generate prism solids
+from 2D profiles; GUI-only view providers assign their colors and icons. The
+Insert Punch and Insert Die commands each create one undoable document
+operation.
+
+## Bend-data extraction
+
+Phase 3 analyses folded B-rep geometry for paired, concentric cylindrical
+faces. It reports each inferred bend's inside radius, material thickness,
+angular span, bend-axis endpoints, source-face indices, and confidence. Since
+this is geometry inference rather than SheetMetal feature history, consumers
+should retain the confidence value and allow users to review the result.
+
 ## Contributing
 
 Everyone is welcome here, regardless of experience level. You do not need to be a FreeCAD expert, a Python specialist, or a press brake programmer to make a useful contribution. Questions, small fixes, documentation improvements, example models, usability feedback, and careful testing all help move the project forward.
@@ -94,4 +120,3 @@ FreeCAD-BendSim is an early-stage community project. The best way to help shape 
 ## License
 
 FreeCAD-BendSim is intended to be open-source software released under the **GNU Lesser General Public License v3.0 (LGPL-3.0)**. See the repository license file for the authoritative terms once the project license is finalized.
-
