@@ -93,5 +93,5 @@ FreeCAD-BendSim is an early-stage community project. The best way to help shape 
 
 ## License
 
-FreeCAD-BendSim is intended to be open-source software released under the **GNU Lesser General Public License v3.0 (LGPL-3.0)**. See the repository license file for the authoritative terms once the project license is finalized.
+FreeCAD-BendSim is released under the **GNU Lesser General Public License v3.0 (LGPL-3.0)**. See [`LICENSE`](LICENSE) for the LGPL-3.0 terms and [`COPYING`](COPYING) for the GNU GPL v3.0 they build on.
 
